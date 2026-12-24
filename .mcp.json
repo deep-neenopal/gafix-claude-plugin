@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gafix": {
+      "type": "http",
+      "url": "https://mcp.gafix.ai/mcp"
+    },
+    "gafix-audit": {
+      "type": "http",
+      "url": "https://mcp.gafix.ai/audit"
+    }
+  }
+}
