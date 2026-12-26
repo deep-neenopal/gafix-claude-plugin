@@ -19,8 +19,8 @@ See the [privacy policy](https://www.gafix.ai/privacy-policy) for details.
 ## Free and paid
 
 - The public audit is free and needs no account. Fair-use limits apply (a few scans per site per hour).
-- A free GAfix account includes one free full audit.
-- Paid plans add more full audits, live monitoring of your tracking, and expert fixes. See [pricing](https://www.gafix.ai/pricing).
+- A free GAfix account includes one full audit and monitoring for one website (GA4, up to 5,000 events a month).
+- Paid plans add scheduled audits, more monitored events and platforms, and expert fixes. See [pricing](https://www.gafix.ai/pricing).
 
 ## Install
 
@@ -37,7 +37,7 @@ Or add the servers yourself as custom connectors: `https://mcp.gafix.ai/audit` (
 
 - Website and docs: [gafix.ai](https://www.gafix.ai)
 - Privacy policy: [gafix.ai/privacy-policy](https://www.gafix.ai/privacy-policy)
-- Support: [open an issue](https://github.com/deep-neenopal/gafix-claude-plugin/issues) or contact us through [gafix.ai](https://www.gafix.ai)
+- Support: [support@gafix.ai](mailto:support@gafix.ai), or [open an issue](https://github.com/deep-neenopal/gafix-claude-plugin/issues) on GitHub
 
 ## License
 

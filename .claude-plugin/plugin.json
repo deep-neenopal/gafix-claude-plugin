@@ -1,10 +1,11 @@
 {
   "name": "gafix",
   "displayName": "GAfix",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Audit website tracking (GA4, Google Tag Manager, ad pixels and consent) with a free public scan, and run full GA4 audits through your GAfix account.",
   "author": { "name": "GAfix", "url": "https://www.gafix.ai" },
   "homepage": "https://www.gafix.ai",
+  "privacyPolicyUrl": "https://www.gafix.ai/privacy-policy",
   "license": "MIT",
   "icon": "./icon.png",
   "keywords": ["ga4", "google-analytics", "google-tag-manager", "tracking", "consent-mode", "audit"]
