@@ -6,7 +6,8 @@ Audit the analytics tracking of any website from Claude: Google Analytics 4, Goo
 
 - **Public audit (no account needed).** The `gafix-audit` server loads a page of the website in a browser, or reads Google's public tag files for the GTM container and Google tag IDs you give it, and reports what it sees: GA4 measurement IDs and the events GA4 sends, GTM tags and triggers, ad pixels, consent tools and consent-mode settings, and what fires before and after accepting or rejecting the cookie banner.
 - **Full audit (GAfix account).** The `gafix` server connects to your GAfix account. A full audit also checks what can't be seen from outside: key events and conversions, purchase accuracy, GA4 settings, data retention, filters, referral exclusions and attribution.
-- **A skill** that tells Claude how to use both servers: public audit first, then offer the full audit, and start it only after you say yes.
+- **Monitoring and expert fixes (GAfix account).** Claude can show monitoring status and alerts. If you ask it to turn on monitoring, it can add the GAfix monitoring tag to a new, **unpublished** workspace in your Google Tag Manager container, only after you agree. Nothing goes live until you publish that workspace in GTM yourself. Claude can't publish it or turn monitoring off: to turn it off, delete the GAfix monitoring tag in GTM and publish the container. Claude can also open an expert-fix ticket, again only after you agree. Claude never changes your GA4 settings.
+- **A skill** that tells Claude how to use both servers: public audit first, then offer the full audit, and start it (or add the monitoring tag, or request an expert fix) only after you say yes.
 
 ## Data and privacy
 
