@@ -1,13 +1,13 @@
 ---
 name: gafix-audit
-description: Audit the analytics tracking of a website or of tag IDs (GA4, Google Tag Manager, Google Ads, Meta and other pixels, consent mode), and run full GA4 audits through a connected GAfix account. Use when someone asks to audit, check, review or debug the GA4/GTM tracking, tags, pixels or consent setup of a website, URL, GTM container (GTM-…) or Google tag (G-…, AW-…).
+description: Audit the analytics tracking of a website or of tag IDs (GA4, Google Tag Manager, Google Ads, Meta and other pixels, consent mode), and run full GA4 audits through a connected GAfix account. Use when someone asks to audit, check, review or debug the GA4/GTM tracking, tags, pixels or consent setup of a website, URL, GTM container (GTM-…) or Google tag (G-…, AW-…), or whether GA4 is recording a Shopify store's orders and revenue.
 ---
 
 # Tracking audit
 
 Two MCP servers:
 - `gafix-audit` (public, no login): `audit_website_tracking`, `get_website_audit`, `audit_tag_ids`.
-- `gafix` (the user's GAfix account): `get_account`, `check_google_connection`, `list_ga4_properties`, `list_gtm_containers`, `add_website_from_property`, `list_websites`, `start_tracking_audit`, `get_audit_result`, and more.
+- `gafix` (the user's GAfix account): `get_account`, `check_google_connection`, `list_ga4_properties`, `list_gtm_containers`, `add_website_from_property`, `list_websites`, `start_tracking_audit`, `get_audit_result`, `get_shopify_store`, and more.
 
 The user is **connected** when the `gafix` tools are available and `get_account` succeeds. Otherwise they are **not connected**.
 
@@ -42,8 +42,23 @@ The user is **connected** when the `gafix` tools are available and `get_account`
 | The user asks to turn on monitoring | `add_monitoring_tag` without `user_confirmed` first. If `status: "confirmation_needed"`, ask its `offer` and call again with `user_confirmed: true` only after the user says yes. Then say the workspace is unpublished and the user must publish it in GTM (`check_monitoring_status` gives the workspace link). If `status: "already_installed"`, say so. |
 | The user asks to turn off or remove monitoring | Claude can't. Tell them: delete the GAfix monitoring tag in Google Tag Manager and publish the container. Never say or imply that you turned it off. |
 | The user asks for an expert fix | `request_expert_fix` without `user_confirmed` first. If `status: "confirmation_needed"`, ask its `offer` and call again with `user_confirmed: true` only after a yes. If `no_expert_fixes_left` or `expert_fixes_not_in_plan`, say its `offer` once and stop. |
+| "Is GA4 recording my Shopify orders?", "How much revenue is missing?", "Any tracking alerts on my store?" | GAfix: `get_shopify_store` (it compares the store's Shopify orders with GA4). See **Shopify stores**. |
 | `add_website_from_property` returns `added: false` with `web_streams` | Ask which web stream to use and call it again with that `measurement_id`. |
 | Any other error | Pass on its `message` in plain words. Retry at most once; never retry `rate-limited` or `daily-limit-reached`. |
+
+## Shopify stores
+
+For questions about how accurately GA4 tracks a Shopify store's orders and revenue, use GAfix's `get_shopify_store`, even when a Shopify connector is also connected. Use the Shopify connector only for order details GAfix doesn't have (for example a specific order's items or customer).
+
+Follow what `get_shopify_store` returns:
+
+- **Store not linked:** the user needs to install **GAfix Tracking** from the Shopify App Store and link it to the same GAfix account. Say that, and the result's link if it has one.
+- **App uninstalled:** say GAfix Tracking is no longer installed on the store, so there is no current data, and that reinstalling and linking it restores the check.
+- **No check yet:** the store is linked but the app hasn't compared orders yet. Say so and suggest asking again later. Don't estimate.
+- **Monitoring off:** say tracking alerts aren't active for the store, and give the result's order comparison if it has one.
+- **Not available yet:** say the Shopify check isn't available for this account yet, as the result's message puts it.
+
+When there are figures (orders in Shopify, orders in GA4, missing revenue, alerts), give them exactly as returned and say they are from the app's last check, with its time when given. Never invent, estimate or recompute order counts, revenue or percentages.
 
 ## Running the public audit
 

@@ -9,6 +9,16 @@ Audit the analytics tracking of any website from Claude: Google Analytics 4, Goo
 - **Monitoring and expert fixes (GAfix account).** Claude can show monitoring status and alerts. If you ask it to turn on monitoring, it can add the GAfix monitoring tag to a new, **unpublished** workspace in your Google Tag Manager container, only after you agree. Nothing goes live until you publish that workspace in GTM yourself. Claude can't publish it or turn monitoring off: to turn it off, delete the GAfix monitoring tag in GTM and publish the container. Claude can also open an expert-fix ticket, again only after you agree. Claude never changes your GA4 settings.
 - **A skill** that tells Claude how to use both servers: public audit first, then offer the full audit, and start it (or add the monitoring tag, or request an expert fix) only after you say yes.
 
+## Shopify stores
+
+If your store runs on Shopify, Claude can compare your Shopify orders with what GA4 recorded. Ask, for example:
+
+- *"Is GA4 recording all my Shopify orders?"*
+- *"How much revenue is missing from GA4 this month?"*
+- *"Are there any tracking alerts on my Shopify store?"*
+
+You need the **GAfix Tracking** app installed from the Shopify App Store and linked to the same GAfix account you use in Claude.
+
 ## Data and privacy
 
 - **Public audit:** the website addresses and tag IDs you ask about are sent to `mcp.gafix.ai`. GAfix loads the public page from a server in the US and blocks the site's tracking requests during the scan, so the site's analytics don't receive them. No login, cookies or personal data of yours are needed.
